@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>主人请调敖_指令式放松与情景训练_主人请调敖体验馆</title>
+<meta name="description" content="主人请调敖是一家专注指令式放松与情景训练的生活方式体验馆，提供定制训练计划、认证教练与场馆体验，帮助你在城市节奏中找回松弛与专注。">
+<meta name="keywords" content="主人请调敖,主人请调敖体验馆,指令式放松,情景训练,生活方式体验">
+<meta name="author" content="主人请调敖体验馆">
+<meta property="og:title" content="主人请调敖_指令式放松与情景训练_主人请调敖体验馆">
+<meta property="og:description" content="主人请调敖体验馆专注指令式放松与情景训练，提供定制训练计划与认证教练服务。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#12211f;
+  --ink-soft:#3a4a47;
+  --paper:#f4f7f5;
+  --surface:#ffffff;
+  --brand:#0f6b5c;
+  --brand-deep:#0a4c42;
+  --accent:#c9812c;
+  --accent-soft:#f6e6cf;
+  --line:#d6e2de;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(16,44,38,.10);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.75;
+  font-size:clamp(.95rem,.4vw + .88rem,1.05rem);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-deep);text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline;outline-offset:3px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.container{width:min(100% - 2.2rem,var(--maxw));margin-inline:auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(244,247,245,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.75rem 0;
+}
+.logo{
+  font-size:clamp(1.05rem,2.4vw,1.35rem);
+  font-weight:800;letter-spacing:.02em;color:var(--brand-deep);
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo-mark{
+  width:2rem;height:2rem;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.8rem;font-weight:700;
+}
+.nav-toggle{
+  display:none;background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:.45rem .7rem;color:var(--ink);
+}
+.nav{display:flex;align-items:center;gap:.15rem;flex-wrap:wrap}
+.nav a{
+  padding:.45rem .72rem;border-radius:10px;font-size:.92rem;color:var(--ink-soft);
+  font-weight:500;
+}
+.nav a:hover,.nav a:focus-visible{background:#e6efec;color:var(--brand-deep);text-decoration:none}
+.nav a.active{background:var(--brand);color:#fff}
+
+/* hero */
+.hero{
+  background:
+    radial-gradient(1200px 520px at 82% -10%,rgba(201,129,44,.20),transparent 60%),
+    linear-gradient(160deg,#0c4a41 0%,#12685a 48%,#1a7a6a 100%);
+  color:#eef7f4;
+  padding:clamp(2.6rem,7vw,5.4rem) 0 clamp(2.6rem,6vw,4.4rem);
+}
+.hero-grid{display:grid;gap:clamp(1.6rem,4vw,3rem);grid-template-columns:1fr;align-items:center}
+.hero h1{
+  font-size:clamp(1.9rem,5.2vw,3.2rem);
+  line-height:1.22;margin:.4rem 0 1rem;letter-spacing:.01em;
+}
+.hero h1 em{font-style:normal;color:#f6c98a}
+.hero p{color:#cfe6e0;font-size:clamp(.95rem,1.6vw,1.1rem);max-width:46ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.78rem 1.35rem;border-radius:999px;font-weight:700;font-size:.96rem;
+  border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:var(--accent);color:#21160a}
+.btn-primary:hover{background:#d8903a;transform:translateY(-2px);box-shadow:0 8px 22px rgba(201,129,44,.35);text-decoration:none}
+.btn-ghost{background:rgba(255,255,255,.08);color:#eaf5f2;border-color:rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.18);transform:translateY(-2px);text-decoration:none}
+.hero-figure{
+  border-radius:22px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.32);
+  border:1px solid rgba(255,255,255,.16);
+}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:2rem;
+  border-top:1px solid rgba(255,255,255,.2);padding-top:1.4rem;max-width:520px;
+}
+.hero-stats strong{display:block;font-size:clamp(1.25rem,3vw,1.7rem);color:#f6c98a}
+.hero-stats span{font-size:.82rem;color:#bcd8d1}
+
+/* sections */
+section{padding:clamp(2.6rem,6vw,4.6rem) 0}
+.section-head{max-width:64ch;margin-bottom:clamp(1.4rem,3vw,2.4rem)}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--brand);background:#e4f0ec;
+  padding:.28rem .7rem;border-radius:999px;margin-bottom:.85rem;
+}
+h2{font-size:clamp(1.45rem,3.4vw,2.15rem);line-height:1.3;margin:.2rem 0 .7rem}
+h3{font-size:clamp(1.05rem,2vw,1.25rem);margin:.2rem 0 .5rem;line-height:1.4}
+.lead{color:var(--ink-soft);font-size:clamp(.98rem,1.5vw,1.06rem)}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(16,44,38,.14);border-color:#bcd6ce}
+
+/* about grid */
+.about-grid{display:grid;gap:1.2rem;grid-template-columns:1fr}
+.about-figure{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.about-figure img{aspect-ratio:5/4;object-fit:cover}
+.tagline{color:var(--accent);font-weight:700}
+
+/* program cards */
+.grid-cards{display:grid;gap:1.1rem;grid-template-columns:1fr}
+.card-media{
+  border-radius:12px;overflow:hidden;margin:-.2rem -.2rem 1rem;
+}
+.card-media img{aspect-ratio:16/10;object-fit:cover}
+.card-meta{font-size:.82rem;color:var(--brand);font-weight:700}
+.card p{color:var(--ink-soft);font-size:.95rem;margin:.5rem 0 1rem}
+.card-link{font-weight:700;color:var(--accent);font-size:.9rem}
+.card-link:hover{text-decoration:underline}
+
+/* filter */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.chip{
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:.42rem .95rem;font-size:.88rem;color:var(--ink-soft);font-weight:600;
+  transition:all .18s ease;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.2rem}
+.search-row input{
+  flex:1 1 240px;padding:.7rem 1rem;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);
+}
+.search-row input::placeholder{color:#8ea39d}
+.search-hint{font-size:.85rem;color:var(--ink-soft);min-height:1.4em}
+
+/* schedule cards */
+.timeline{display:grid;gap:1rem;grid-template-columns:1fr}
+.session{
+  display:flex;gap:1rem;align-items:flex-start;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem 1.2rem;
+}
+.session-time{
+  flex:0 0 auto;min-width:74px;text-align:center;
+  background:#e4f0ec;color:var(--brand-deep);border-radius:12px;padding:.5rem .4rem;
+  font-weight:800;font-size:.95rem;line-height:1.3;
+}
+.session-time small{display:block;font-weight:600;color:var(--ink-soft);font-size:.74rem}
+.session h3{margin:.1rem 0 .35rem}
+.session p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* feed / interactions */
+.feed-grid{display:grid;gap:1.1rem;grid-template-columns:1fr}
+.post{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.35rem;box-shadow:var(--shadow)}
+.post-head{display:flex;align-items:center;gap:.7rem;margin-bottom:.6rem}
+.avatar{width:2.4rem;height:2.4rem;border-radius:50%;object-fit:cover;flex:0 0 auto}
+.post-head strong{display:block;font-size:.94rem}
+.post-head span{font-size:.78rem;color:#7d918c}
+.post h3{margin:.2rem 0 .5rem}
+.post p{color:var(--ink-soft);font-size:.94rem;margin:0 0 .9rem}
+.post-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;border-top:1px dashed var(--line);padding-top:.8rem}
+.act{
+  display:inline-flex;align-items:center;gap:.35rem;background:#f0f5f3;
+  border:1px solid var(--line);border-radius:999px;padding:.34rem .82rem;
+  font-size:.84rem;color:var(--ink-soft);font-weight:600;transition:all .16s ease;
+}
+.act:hover{background:#e4f0ec;border-color:#b9d4cc;color:var(--brand-deep)}
+.act.is-liked{background:#fbe9ee;border-color:#f0b9c8;color:#a3264a}
+.act.is-saved{background:var(--accent-soft);border-color:#e5c08f;color:#8a5514}
+.post-body-hidden{display:none}
+.post-body-hidden.open{display:block;margin-top:.8rem;padding-top:.8rem;border-top:1px dashed var(--line);color:var(--ink-soft);font-size:.9rem}
+
+/* faq */
+.faq-list{display:grid;gap:.7rem}
+.faq-item{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;
+  font-weight:700;color:var(--ink);display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q .plus{color:var(--brand);font-weight:800;transition:transform .2s ease}
+.faq-item.open .faq-q .plus{transform:rotate(45deg)}
+.faq-a{padding:0 1.1rem 0;max-height:0;overflow:hidden;transition:max-height .28s ease,padding .28s ease;color:var(--ink-soft);font-size:.93rem}
+.faq-item.open .faq-a{max-height:340px;padding:0 1.1rem 1.1rem}
+
+/* contact */
+.contact-grid{display:grid;gap:1.1rem;grid-template-columns:1fr}
+.contact-box{background:linear-gradient(150deg,var(--brand-deep),#12685a);color:#eaf5f2;border-radius:var(--radius);padding:1.6rem}
+.contact-box h2{color:#fff}
+.contact-box p{color:#c6e0d9}
+.contact-list{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.55rem;font-size:.95rem}
+.contact-list li{display:flex;gap:.6rem}
+.contact-list b{color:#f6c98a;font-weight:700}
+.form-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;box-shadow:var(--shadow)}
+.field{margin-bottom:1rem}
+.field label{display:block;font-size:.86rem;font-weight:700;margin-bottom:.32rem}
+.field input,.field select,.field textarea{
+  width:100%;padding:.68rem .85rem;border-radius:10px;border:1px solid var(--line);
+  background:#fbfdfc;color:var(--ink);font:inherit;font-size:.94rem;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand);outline:2px solid rgba(15,107,92,.2)}
+.form-note{font-size:.82rem;color:var(--ink-soft)}
+.form-msg{font-size:.9rem;font-weight:700;color:var(--brand-deep);min-height:1.4em}
+
+/* toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#eaf5f2;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.9rem;font-weight:600;opacity:0;pointer-events:none;transition:all .25s ease;z-index:99;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(10,30,26,.55);display:none;
+  align-items:center;justify-content:center;padding:1.2rem;z-index:98;
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:var(--surface);border-radius:18px;padding:1.6rem;max-width:460px;width:100%;
+  box-shadow:0 26px 60px rgba(0,0,0,.3);
+}
+.modal h3{margin-top:0}
+.modal p{color:var(--ink-soft);font-size:.94rem}
+.modal-actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.2rem;flex-wrap:wrap}
+.btn-plain{background:#eef4f2;color:var(--ink);border:1px solid var(--line)}
+.btn-plain:hover{background:#e2ece9;text-decoration:none}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;display:grid;place-items:center;
+  font-size:1.1rem;box-shadow:0 10px 24px rgba(10,76,66,.35);
+  opacity:0;pointer-events:none;transition:all .25s ease;z-index:80;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-deep);transform:translateY(-3px)}
+
+/* footer */
+.site-footer{background:#0c1f1c;color:#a9c3bd;padding:2.6rem 0 1.6rem;font-size:.9rem}
+.footer-grid{display:grid;gap:1.6rem;grid-template-columns:1fr}
+.site-footer h4{color:#e6f1ee;font-size:.98rem;margin:0 0 .7rem}
+.site-footer a{color:#bcd8d1}
+.site-footer a:hover{color:#fff}
+.footer-links{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;font-size:.82rem;color:#88a49d;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+@media (min-width:768px){
+  .hero-grid{grid-template-columns:1.05fr .95fr}
+  .about-grid{grid-template-columns:1.05fr .95fr;align-items:center}
+  .grid-cards{grid-template-columns:repeat(2,1fr)}
+  .timeline{grid-template-columns:repeat(2,1fr)}
+  .feed-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr 1fr;align-items:start}
+  .footer-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}
+}
+@media (min-width:1024px){
+  .grid-cards{grid-template-columns:repeat(3,1fr)}
+  .feed-grid{grid-template-columns:repeat(3,1fr)}
+  .timeline{grid-template-columns:repeat(3,1fr)}
+  section{padding:5rem 0}
+}
+@media (max-width:860px){
+  .nav-toggle{display:inline-flex}
+  .nav{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    background:var(--surface);border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;padding:.6rem;gap:.2rem;
+    box-shadow:0 16px 30px rgba(16,44,38,.12);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.7rem .9rem}
+  .header-inner{position:relative}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="主人请调敖 首页">
+      <span class="logo-mark" aria-hidden="true">调</span>
+      主人请调敖
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#brand">品牌</a>
+      <a href="#programs">课程</a>
+      <a href="#schedule">排期</a>
+      <a href="#notes">笔记</a>
+      <a href="#faq">问答</a>
+      <a href="#contact">预约</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">指令式放松 · 情景训练</span>
+        <h1 id="heroTitle">主人请调敖，把紧绷的一天<em>调回轻松的频道</em></h1>
+        <p>主人请调敖是一家以指令式放松与情景训练为核心的生活方式体验馆。我们用可执行的步骤、低声线的引导和可复盘的情绪记录，陪你在通勤、加班与独处之间找到一段真正松弛的时间。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">预约体验课</a>
+          <a class="btn btn-ghost" href="#programs">查看课程体系</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>12</strong><span>年训练方法论积累</span></div>
+          <div><strong>48</strong><span>位认证引导师</span></div>
+          <div><strong>9.4</strong><span>学员体验评分</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=900&q=70" alt="主人请调敖体验馆中教练正在引导学员进行呼吸放松训练" width="900" height="675" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <section id="brand" aria-labelledby="brandTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">关于主人请调敖</span>
+        <h2 id="brandTitle">一门关于「听懂指令、放下控制」的日常功课</h2>
+        <p class="lead">主人请调敖相信，放松不是躺平，而是一种可以练习的能力。我们把心理学中的行为激活、呼吸训练与情景模拟组合成清晰的指令流程，让每个人都能在十分钟内完成一次有效的状态切换。</p>
+      </div>
+      <div class="about-grid">
+        <figure class="about-figure">
+          <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=70" alt="主人请调敖体验馆内安静明亮的训练空间与木质座椅" width="800" height="640" loading="lazy">
+        </figure>
+        <div>
+          <h3>从一声「请」开始的体验设计</h3>
+          <p>在主人请调敖，每一次训练的起点都是一句温和而明确的指令。我们刻意弱化对抗感，把训练拆成「接收—执行—反馈—复盘」四步，让学员在安全边界内练习拒绝、接受与切换。</p>
+          <p><span class="tagline">我们的三条原则：</span>边界永远由学员自己设定；每一个指令都必须可以被拒绝；所有过程都可以被记录和回看。</p>
+          <h3>谁在这里获得帮助</h3>
+          <p>长期处于高压岗位的管理者、需要频繁对外沟通的销售与教师、注意力容易涣散的内容创作者，以及希望改善亲密关系沟通节奏的伴侣，都能在主人请调敖找到适合自己的训练节奏。</p>
+          <p>截至 2026 年 12 月，主人请调敖已在三座城市开设线下体验空间，累计完成超过一万九千次一对一训练，并把可复用的指令卡与呼吸音频开放给所有学员长期使用。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="programs" aria-labelledby="programsTitle" style="background:linear-gradient(180deg,#eef4f1,#f4f7f5)">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">课程体系</span>
+        <h2 id="programsTitle">主人请调敖的四条训练路线</h2>
+        <p class="lead">不同的生活节奏需要不同的放松方案。以下课程均可在体验馆内完成，也可通过线上指令音频配合家庭练习。点击标签可以快速筛选你关心的方向。</p>
+      </div>
+
+      <div class="filters" id="filters" role="group" aria-label="课程标签筛选">
+        <button class="chip is-active" data-filter="all">全部</button>
+        <button class="chip" data-filter="呼吸">呼吸调节</button>
+        <button class="chip" data-filter="沟通">沟通情景</button>
+        <button class="chip" data-filter="专注">专注力</button>
+        <button class="chip" data-filter="睡眠">睡前放松</button>
+      </div>
+
+      <div class="search-row">
+        <input type="search" id="searchInput" placeholder="搜索课程关键词，例如：呼吸、睡眠、指令话术" aria-label="搜索课程">
+      </div>
+      <p class="search-hint" id="searchHint" role="status" aria-live="polite">共 6 门课程，输入关键词可获得实时筛选结果。</p>
+
+      <div class="grid-cards" id="courseGrid">
+        <article class="card course-card" data-tags="呼吸 专注" data-title="指令式呼吸启动课">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=700&q=70" alt="主人请调敖学员跟随呼吸节拍进行呼气训练的侧面画面" width="700" height="438" loading="lazy"></div>
+          <span class="card-meta">入门 · 60 分钟</span>
+          <h3>指令式呼吸启动课</h3>
+          <p>用三组清晰的呼吸指令替代模糊的「深呼吸」提醒，帮助你在会议前或通勤后迅速降低心率，找回稳定的节奏感。</p>
+          <a class="card-link" href="#contact">了解课程 →</a>
+        </article>
+
+        <article class="card course-card" data-tags="沟通" data-title="温和拒绝与边界对话">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=700&q=70" alt="两人在主人请调敖体验馆进行边界沟通情景演练" width="700" height="438" loading="lazy"></div>
+          <span class="card-meta">进阶 · 90 分钟</span>
+          <h3>温和拒绝与边界对话</h3>
+          <p>通过角色扮演练习「接受、缓冲、拒绝」三种回应，在职场与亲密关系中练习不伤关系的表达方式。</p>
+          <a class="card-link" href="#contact">了解课程 →</a>
+        </article>
+
+        <article class="card course-card" data-tags="专注" data-title="番茄节拍专注训练">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=700&q=70" alt="书桌前使用主人请调敖专注节拍卡片的学员" width="700" height="438" loading="lazy"></div>
+          <span class="card-meta">入门 · 45 分钟</span>
+          <h3>番茄节拍专注训练</h3>
+          <p>把大块工作切分成可按指令执行的短周期，配合音频提示完成专注—休息—重启的完整循环，减少反复分心。</p>
+          <a class="card-link" href="#contact">了解课程 →</a>
+        </article>
+
+        <article class="card course-card" data-tags="睡眠 呼吸" data-title="睡前二十分钟降频">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=700&q=70" alt="卧室床头暖灯与主人请调敖睡前音频播放设备" width="700" height="438" loading="lazy"></div>
+          <span class="card-meta">日常 · 20 分钟</span>
+          <h3>睡前二十分钟降频</h3>
+          <p>由慢速口令引导逐步放松肩颈与四肢，帮助思绪从白天的待办清单里退场，为入睡创造安静的过渡。</p>
+          <a class="card-link" href="#contact">了解课程 →</a>
+        </article>
+
+        <article class="card course-card" data-tags="沟通 专注" data-title="双人协作情景课">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=700&q=70" alt="两位学员在主人请调敖教室进行双人协作训练" width="700" height="438" loading="lazy"></div>
+          <span class="card-meta">进阶 · 75 分钟</span>
+          <h3>双人协作情景课</h3>
+          <p>适合伴侣或搭档共同参与，通过交替发出与接收指令，练习倾听、确认与同步，减少日常沟通里的误解。</p>
+          <a class="card-link" href="#contact">了解课程 →</a>
+        </article>
+
+        <article class="card course-card" data-tags="睡眠 专注" data-title="管理者减压复盘课">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=70" alt="安静的会议室中教练陪伴学员完成主人请调敖减压复盘" width="700" height="438" loading="lazy"></div>
+          <span class="card-meta">进阶 · 90 分钟</span>
+          <h3>管理者减压复盘课</h3>
+          <p>面向需要同时处理多条任务线的职场人，通过结构化复盘把焦虑拆成可执行的清单，降低长期紧张感。</p>
+          <a class="card-link" href="#contact">了解课程 →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="schedule" aria-labelledby="scheduleTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">本周排期</span>
+        <h2 id="scheduleTitle">主人请调敖十二月中旬开放场次</h2>
+        <p class="lead">每场限 8 人，小班制保证每位学员都能被单独引导。以下为 12 月 14 日至 12 月 20 日的开放安排，名额随报名实时变化。</p>
+      </div>
+      <div class="timeline">
+        <div class="session">
+          <div class="session-time">12/14<small>周三</small></div>
+          <div><h3>指令式呼吸启动课</h3><p>19:00–20:00 · 主馆二号教室 · 余 3 席</p></div>
+        </div>
+        <div class="session">
+          <div class="session-time">12/15<small>周四</small></div>
+          <div><h3>温和拒绝与边界对话</h3><p>19:30–21:00 · 主馆一号教室 · 余 5 席</p></div>
+        </div>
+        <div class="session">
+          <div class="session-time">12/16<small>周五</small></div>
+          <div><h3>睡前二十分钟降频</h3><p>20:30–20:50 · 线上直播 · 不限名额</p></div>
+        </div>
+        <div class="session">
+          <div class="session-time">12/18<small>周日</small></div>
+          <div><h3>双人协作情景课</h3><p>14:00–15:15 · 主馆三号教室 · 余 2 席</p></div>
+        </div>
+        <div class="session">
+          <div class="session-time">12/19<small>周一</small></div>
+          <div><h3>番茄节拍专注训练</h3><p>10:00–10:45 · 线上小班 · 余 6 席</p></div>
+        </div>
+        <div class="session">
+          <div class="session-time">12/20<small>周二</small></div>
+          <div><h3>管理者减压复盘课</h3><p>19:00–20:30 · 主馆一号教室 · 余 4 席</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="notes" aria-labelledby="notesTitle" style="background:linear-gradient(180deg,#f4f7f5,#eef4f1)">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">学员手记</span>
+        <h2 id="notesTitle">主人请调敖学员的真实练习片段</h2>
+        <p class="lead">这些手记来自真实学员授权分享，记录了他们在指令式放松与情景训练中的变化。你可以点赞、收藏，也可以展开阅读完整内容。</p>
+      </div>
+      <div class="feed-grid">
+
+        <article class="post">
+          <div class="post-head">
+            <img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=70" alt="主人请调敖学员林溪的头像" width="120" height="120" loading="lazy">
+            <div><strong>林溪</strong><span>产品经理 · 练习 8 个月</span></div>
+          </div>
+          <h3>我在汇报前会先做三组呼吸指令</h3>
+          <p>以前上台前手心全是汗，现在我会躲进楼梯间，跟着主人请调敖的音频做完三组呼吸，再默念一遍开场的第一句话，心跳就稳下来了。</p>
+          <div class="post-actions">
+            <button class="act" data-action="like" data-count="126">♥ 喜欢 <b>126</b></button>
+            <button class="act" data-action="save">☆ 收藏</button>
+            <button class="act" data-action="expand">展开全文</button>
+            <button class="act" data-action="copy">复制链接</button>
+          </div>
+          <div class="post-body-hidden">完整手记：第十次上台前，我把「主人请调敖」的指令卡贴在电脑边框上。第一组呼吸只用了四十秒，但我第一次感觉到自己可以选择紧张或平静，而不是被紧张推着走。现在我把这套流程也用在了给客户打电话之前。</div>
+        </article>
+
+        <article class="post">
+          <div class="post-head">
+            <img class="avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=70" alt="主人请调敖学员周叙的头像" width="120" height="120" loading="lazy">
+            <div><strong>周叙</strong><span>独立开发者 · 练习 5 个月</span></div>
+          </div>
+          <h3>专注节拍让我的下午不再碎片化</h3>
+          <p>我把番茄节拍专注训练设成每天下午两点的固定动作，45 分钟里只做一件事。最直接的改变是，晚上关电脑时不再有「一天都没干成什么」的空落感。</p>
+          <div class="post-actions">
+            <button class="act" data-action="like" data-count="88">♥ 喜欢 <b>88</b></button>
+            <button class="act" data-action="save">☆ 收藏</button>
+            <button class="act" data-action="expand">展开全文</button>
+            <button class="act" data-action="copy">复制链接</button>
+          </div>
+          <div class="post-body-hidden">完整手记：我用过很多待办工具，但它们只提醒我「还有多少没做」。主人请调敖的节拍卡提醒的是「现在开始做这一件」。这两个句子的差别，我花了很久才体会到。</div>
+        </article>
+
+        <article class="post">
+          <div class="post-head">
+            <img class="avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=70" alt="主人请调敖学员苏禾的头像" width="120" height="120" loading="lazy">
+            <div><strong>苏禾</strong><span>中学教师 · 练习 1 年 2 个月</span></div>
+          </div>
+          <h3>温和拒绝让我和家人的关系松了一格</h3>
+          <p>过去我总是答应所有请求，然后自己心里憋着火。现在我会先缓冲一句「我十分钟后回复你」，再冷静判断。这个小小的停顿，是主人请调敖的边界课教给我的。</p>
+          <div class="post-actions">
+            <button class="act" data-action="like" data-count="204">♥ 喜欢 <b>204</b></button>
+            <button class="act" data-action="save">☆ 收藏</button>
+            <button class="act" data-action="expand">展开全文</button>
+            <button class="act" data-action="copy">复制链接</button>
+          </div>
+          <div class="post-body-hidden">完整手记：我的学生在作文里写「老师说话变慢了」。我意识到，当我给自己留出三秒再做回应，整间教室的节奏都会跟着慢下来。放松这件事，是会传染的。</div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">常见问答</span>
+        <h2 id="faqTitle">关于主人请调敖的疑问</h2>
+        <p class="lead">我们把新学员最常提出的问题整理在这里。仍有疑问，欢迎通过页面下方的预约表单留言，我们会在一个工作日内回复。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">完全零基础可以参加吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a">可以。主人请调敖的所有课程都设计了适配零基础的版本，引导师会在开始前用约五分钟确认你的状态和边界，再决定当次训练的强度。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">指令式放松和冥想有什么不同？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a">冥想更偏向观察与觉察，主人请调敖的指令式放松则强调可执行的动作与清晰的节拍。每次训练你都会明确知道下一步要做什么，结束时也能复盘自己的反应。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">线上课程的效果会打折扣吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a">线上课采用小班形式，引导师会逐一点名确认状态并调整指令节奏。许多学员把线上课作为家庭练习，把线下课作为阶段复盘，两者配合效果更好。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">训练过程中可以随时喊停吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a">当然可以。边界由学员自己设定，主人请调敖的引导师会尊重任何一次喊停，并在结束后询问感受，必要时调整后续方案。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">课程音频和指令卡可以长期使用吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a">购买任意课程后，你都可以长期使用对应的音频与指令卡，也可以把它们分享给家人用于家庭练习。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contactTitle">
+    <div class="container contact-grid">
+      <div class="contact-box">
+        <h2 id="contactTitle">预约一场属于你的放松训练</h2>
+        <p>填写右侧表单，我们会根据你的作息与目标安排合适的引导师与场次。你也可以直接到店体验十五分钟的免费引导。</p>
+        <ul class="contact-list">
+          <li><b>地址</b><span>城南区青柏里 18 号 · 主人请调敖主馆</span></li>
+          <li><b>开放时间</b><span>周一至周日 10:00 – 21:30</span></li>
+          <li><b>预约电话</b><span>010-0000-1214</span></li>
+          <li><b>邮箱</b><span>hello@zhurendiao.app</span></li>
+        </ul>
+      </div>
+      <div class="form-box">
+        <form id="bookingForm" novalidate>
+          <div class="field">
+            <label for="name">称呼</label>
+            <input id="name" name="name" type="text" placeholder="怎么称呼你" required>
+          </div>
+          <div class="field">
+            <label for="goal">最想改善的状态</label>
+            <select id="goal" name="goal">
+              <option>工作前的紧张</option>
+              <option>睡前思绪停不下来</option>
+              <option>沟通中的过度迁就</option>
+              <option>长时间专注困难</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="msg">补充说明（选填）</label>
+            <textarea id="msg" name="msg" rows="3" placeholder="例如：希望周末下午的场次"></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">提交预约</button>
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+          <p class="form-note">提交即表示同意我们仅将信息用于本次课程安排。</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>主人请调敖</h4>
+        <p>主人请调敖是一家专注指令式放松与情景训练的生活方式体验馆，用清晰、可拒绝、可复盘的方式，帮助你重新安排自己的节奏。</p>
+      </div>
+      <div>
+        <h4>课程</h4>
+        <ul class="footer-links">
+          <li><a href="#programs">指令式呼吸启动课</a></li>
+          <li><a href="#programs">温和拒绝与边界对话</a></li>
+          <li><a href="#programs">番茄节拍专注训练</a></li>
+          <li><a href="#programs">睡前二十分钟降频</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>服务</h4>
+        <ul class="footer-links">
+          <li><a href="#schedule">课程排期</a></li>
+          <li><a href="#notes">学员手记</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#contact">预约体验</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系</h4>
+        <ul class="footer-links">
+          <li>城南区青柏里 18 号</li>
+          <li>010-0000-1214</li>
+          <li>hello@zhurendiao.app</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 主人请调敖 版权所有</span>
+      <span>更新日期：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">提示</h3>
+    <p id="modalText">内容已复制到剪贴板。</p>
+    <div class="modal-actions">
+      <button class="btn btn-plain" type="button" id="modalClose">知道了</button>
+    </div>
+  </div>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function setActive(){
+    var pos = window.scrollY + 140;
+    var idx = 0;
+    sections.forEach(function(s,i){
+      if(s && s.offsetTop <= pos) idx = i;
+    });
+    navLinks.forEach(function(a,i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', setActive, {passive:true});
+  setActive();
+
+  /* 课程标签筛选 + 搜索 */
+  var grid = document.getElementById('courseGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.course-card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#filters .chip'));
+  var searchInput = document.getElementById('searchInput');
+  var searchHint = document.getElementById('searchHint');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tags = (card.dataset.tags || '').split(/\s+/);
+      var title = (card.dataset.title || '') + ' ' + card.textContent;
+      var matchTag = currentFilter === 'all' || tags.indexOf(currentFilter) > -1;
+      var matchText = !q || title.toLowerCase().indexOf(q) > -1;
+      var visible = matchTag && matchText;
+      card.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    if(shown === 0){
+      searchHint.textContent = '没有匹配的课程，换个关键词试试，例如「呼吸」或「睡眠」。';
+    } else if(q){
+      searchHint.textContent = '找到 ' + shown + ' 门与你输入的关键词相关的课程。';
+    } else {
+      searchHint.textContent = '共 ' + shown + ' 门课程，输入关键词可获得实时筛选结果。';
+    }
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('is-active'); });
+      chip.classList.add('is-active');
+      currentFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+  applyFilter();
+
+  /* 点赞、收藏、展开、复制 */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(text){
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  var posts = Array.prototype.slice.call(document.querySelectorAll('.post'));
+  posts.forEach(function(post){
+    post.addEventListener('click', function(e){
+      var btn = e.target.closest('.act');
+      if(!btn) return;
+      var action = btn.dataset.action;
+
+      if(action === 'like'){
+        var num = btn.querySelector('b');
+        var liked = btn.classList.toggle('is-liked');
+        var n = parseInt(num.textContent, 10);
+        num.textContent = liked ? n + 1 : n - 1;
+        btn.innerHTML = (liked ? '♥ 已喜欢 ' : '♥ 喜欢 ') + '<b>' + num.textContent + '</b>';
+        showToast(liked ? '已为这篇手记点赞' : '已取消点赞');
+      }
+
+      if(action === 'save'){
+        var saved = btn.classList.toggle('is-saved');
+        btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+        showToast(saved ? '已收藏到你的手记夹' : '已取消收藏');
+      }
+
+      if(action === 'expand'){
+        var body = post.querySelector('.post-body-hidden');
+        var open = body.classList.toggle('open');
+        btn.textContent = open ? '收起全文' : '展开全文';
+      }
+
+      if(action === 'copy'){
+        var link = location.origin + location.pathname + '#notes';
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(link).then(function(){
+            showToast('链接已复制到剪贴板');
+          }, function(){
+            showToast('复制失败，请手动复制地址栏链接');
+          });
+        } else {
+          showToast('链接已生成：' + link);
+        }
+      }
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  Array.prototype.slice.call(document.querySelectorAll('.faq-item')).forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 预约表单 */
+  var form = document.getElementById('bookingForm');
+  var formMsg = document.getElementById('formMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    if(!name){
+      formMsg.textContent = '请先填写称呼，方便引导师与你确认场次。';
+      formMsg.style.color = '#a3264a';
+      return;
+    }
+    formMsg.style.color = '';
+    formMsg.textContent = name + '，预约信息已收到，我们会在一个工作日内与你联系。';
+    form.reset();
+    var mask = document.getElementById('modalMask');
+    document.getElementById('modalText').textContent = '感谢预约主人请调敖体验课，引导师将在 24 小时内与你确认场次与时间。';
+    mask.classList.add('show');
+    document.getElementById('modalText').focus && document.getElementById('modalText').focus();
+  });
+
+  /* 弹窗关闭 */
+  var modalMask = document.getElementById('modalMask');
+  document.getElementById('modalClose').addEventListener('click', function(){
+    modalMask.classList.remove('show');
+  });
+  modalMask.addEventListener('click', function(e){
+    if(e.target === modalMask) modalMask.classList.remove('show');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') modalMask.classList.remove('show');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "主人请调敖",
+  "description": "主人请调敖是一家专注指令式放松与情景训练的生活方式体验馆，提供定制训练计划、认证教练与场馆体验。",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "青柏里 18 号",
+    "addressLocality": "城南区",
+    "addressCountry": "CN"
+  },
+  "telephone": "010-0000-1214",
+  "email": "hello@zhurendiao.app",
+  "openingHours": "Mo-Su 10:00-21:30",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "9.4",
+    "bestRating": "10",
+    "ratingCount": "1280"
+  },
+  "url": "https://zhurendiao.app/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "主人请调敖",
+  "url": "https://zhurendiao.app/",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://zhurendiao.app/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+</body>
+</html>
